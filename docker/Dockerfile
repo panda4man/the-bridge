@@ -21,7 +21,8 @@
 # SIGTERM, and a container stop would abandon an in-flight deploy exactly the
 # way the Express worker's `process.exit(0)` did — one of the defects this
 # port exists to fix.
-FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
+# Pinned to the exact patched tag (CVE-2026-109618/109619): the deploy builds with 'up --build' (no --pull), so a floating tag reuses a stale cached base. Bump deliberately.
+FROM dunglas/frankenphp:1.14.1-php8.4-bookworm AS php-base
 
 RUN install-php-extensions \
         bcmath \
