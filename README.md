@@ -26,7 +26,7 @@ daemon over the bind-mounted socket — there is no Docker-in-Docker.
 ```bash
 cp .env.example .env
 $EDITOR .env          # at minimum: BRIDGE_REPOS_PATH, BRIDGE_ADMIN_EMAIL,
-                      # BRIDGE_ADMIN_PASSWORD, and DOCKER_SOCK on macOS
+                      # BRIDGE_ADMIN_PASSWORD, and DOCKER_SOCK + DOCKER_CONFIG_FILE on macOS
 docker compose up -d --build
 ```
 
@@ -48,6 +48,7 @@ reaches a 500.
 | `BRIDGE_REPOS_PATH` | — | **Required.** Base directory apps are cloned into. Bind-mounted at the *same absolute path* inside the container. |
 | `BRIDGE_PORT` | `8080` | Host port the panel is published on. |
 | `DOCKER_SOCK` | `/var/run/docker.sock` | **Host** path of the Docker socket. Not this value on macOS — see below. |
+| `DOCKER_CONFIG_FILE` | `/root/.docker/config.json` | **Host** Docker client config, mounted read-only so deploys reuse its registry logins. Must exist (on macOS, `$HOME/.docker/config.json`). Restart the container after a host `docker login`. |
 | `BRIDGE_ADMIN_EMAIL` / `BRIDGE_ADMIN_PASSWORD` | — | The first panel user, created once on boot. There is no public registration and no default password: leave these unset and you reach a login screen with no account. |
 | `BRIDGE_API_TOKEN` | — | Bearer token for `/api`. May instead be set from the panel's Settings screen. |
 | `BRIDGE_SSH_KEY_PATH` | `/data/ssh/id_rsa` | Deploy key for private repositories. |

@@ -39,6 +39,15 @@ services:
       # repo. Gitignored; back it up.
       - ./data:/data
 
+      # Host Docker login, so deploys can pull from private registries (e.g.
+      # a pull-through cache). Compose runs here, and the CLI reads auth from
+      # this file, not the daemon. Without the mount it is the image's empty
+      # stub and pulls fail with "no basic auth credentials". Registry TLS is
+      # the host daemon's (/etc/docker/certs.d). Read-only. A host
+      # `docker login` replaces the file, so restart this container after one.
+      # The host file must exist, or Docker creates a directory in its place.
+      - ${DOCKER_CONFIG_FILE:-/root/.docker/config.json}:/root/.docker/config.json:ro
+
     environment:
       APP_NAME: ${APP_NAME:-The Bridge}
       APP_ENV: production
